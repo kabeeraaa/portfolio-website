@@ -1,6 +1,6 @@
 import React from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Database, PanelLeft, ScanLine, X } from "lucide-react";
+import { PanelLeft, ScanLine, X } from "lucide-react";
 import { profile } from "./components/data/profile";
 import { menuItems } from "./components/data/portfolioData";
 import type { SectionId } from "./components/data/portfolioData";
@@ -77,7 +77,7 @@ export default function App({ scrollFrameRef }: { scrollFrameRef: React.RefObjec
                 className="rounded-[2rem] border border-cyan-300/20 bg-[#07172a]/95 p-8 shadow-2xl md:p-10"
               >
                 <div className="mb-4 flex items-center gap-3 text-xs uppercase tracking-[0.35em] text-cyan-200">
-                  <ScanLine className="h-4 w-4" /> Persona Portfolio System
+                  <ScanLine className="h-4 w-4" /> Portfolio
                 </div>
                 <div className="text-4xl font-black italic leading-none md:text-6xl">{profile.name.toUpperCase()}</div>
                 <div className="mt-3 text-sm uppercase tracking-[0.24em] text-cyan-100/80">
@@ -192,7 +192,7 @@ export default function App({ scrollFrameRef }: { scrollFrameRef: React.RefObjec
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <div className="text-xs uppercase tracking-[0.25em] text-cyan-200/80">{profile.name}</div>
-              <div className="text-xl leading-tight font-black italic tracking-tight sm:text-2xl xl:whitespace-nowrap 2xl:text-4xl">PORTFOLIO // PERSONA 03</div>
+              <div className="text-xl leading-tight font-black italic tracking-tight sm:text-2xl 2xl:text-4xl">PORTFOLIO</div>
             </div>
             <nav aria-label="Portfolio sections" className="hidden flex-wrap gap-2 lg:flex">
               {menuItems.map((item) => (
@@ -228,12 +228,6 @@ export default function App({ scrollFrameRef }: { scrollFrameRef: React.RefObjec
           <SkillsSection />
           <ContactSection />
         </section>
-
-        <footer className="mt-10 pb-4 text-center text-xs uppercase tracking-[0.25em] text-cyan-100/55">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2">
-            <Database className="h-3.5 w-3.5" /> Persona-styled portfolio system // {profile.name}
-          </div>
-        </footer>
       </main>
     </div>
   );
