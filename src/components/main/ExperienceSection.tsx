@@ -15,7 +15,7 @@ export default function ExperienceSection() {
         id="experience-heading"
         eyebrow="Battle Record"
         title="EXPERIENCE LOG"
-        subtitle="Security internship experience focused on secure communication, research, auditing, and incident support."
+        subtitle="IT systems support, cybersecurity research, secure communication, and incident response."
       />
       <div className="space-y-5">
         {experience.map((item) => (
@@ -27,7 +27,7 @@ export default function ExperienceSection() {
               </div>
               <div className="flex flex-wrap gap-x-3 text-sm text-slate-300">
                 <div>{item.period}</div>
-                <div>{item.location}</div>
+                {item.location && <div>{item.location}</div>}
               </div>
             </div>
             <ul className="mt-4 space-y-3 border-t border-cyan-300/15 pt-4 text-sm leading-relaxed text-slate-200">

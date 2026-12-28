@@ -75,7 +75,7 @@ function GamePanelContent({ active, onSelectProject }: GamePanelContentProps) {
             <div key={`${org}-${role}`} className={`${cardClass} ${cardPadding}`}>
               {topGlow}
               <h3 className="text-lg leading-snug font-bold text-white 2xl:text-xl">{org} — {role}</h3>
-              <p className="mt-2 text-sm text-cyan-200">{period} • {location}</p>
+              <p className="mt-2 text-sm text-cyan-200">{period}{location && ` • ${location}`}</p>
               <p className="mt-3 text-sm leading-relaxed text-slate-200">{lead}</p>
               <div className="mt-4">
                 <GameDisclosure title="Additional responsibilities">
