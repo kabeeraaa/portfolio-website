@@ -2,11 +2,23 @@ type ExperienceItem = {
   role: string;
   org: string;
   period: string;
-  location: string;
+  location?: string;
   bullets: readonly string[];
 };
 
+export const currentRole: ExperienceItem = {
+  role: "IT Systems Specialist",
+  org: "Community Builders Group",
+  period: "December 2026–Present",
+  bullets: [
+    "Provide on-site and remote IT support for staff across multiple locations, troubleshooting computers, phones, printers, and network connections.",
+    "Set up accounts and licenses in Microsoft Entra ID and Microsoft 365, and use Intune to enroll and update staff devices.",
+    "Maintain network equipment, coordinate repairs with service providers, and keep IT inventory and site documentation up to date.",
+  ],
+};
+
 export const experience: readonly ExperienceItem[] = [
+  currentRole,
   {
     role: "Cybersecurity / Information Security Intern",
     org: "Shoptaki",

@@ -1,3 +1,5 @@
+import { currentRole } from "./experience";
+
 type ProfileHighlight = {
   topic: "security" | "development" | "roles";
   text: string;
@@ -22,13 +24,13 @@ type Contact = {
 
 export const profile: Profile = {
   name: "Kabir Dubey",
-  title: "M.Sc. Cybersecurity Graduate | Security + Software Builder",
+  title: `${currentRole.role} at ${currentRole.org}`,
   summary:
-    "M.Sc. Cybersecurity graduate with hands-on experience in network defense, cryptography, threat analysis, and secure software development. I build practical systems that blend defensive security thinking with real engineering execution, from post-quantum secure communication to full-stack and machine learning projects.",
+    `I work as an ${currentRole.role} at ${currentRole.org}, supporting staff and keeping devices and networks running across multiple sites. I hold an M.Sc. in Cybersecurity and build software projects spanning post-quantum secure communication, full-stack development, and machine learning.`,
   shortBio: "Cybersecurity graduate focused on secure systems, detection, and practical engineering.",
   discipline: "Cybersecurity",
   roleLabel: "Security + Software",
-  status: "Open to Opportunities",
+  status: currentRole.role,
   highlights: [
     {
       topic: "security",
@@ -40,7 +42,7 @@ export const profile: Profile = {
     },
     {
       topic: "roles",
-      text: "Actively pursuing roles where security engineering, cybersecurity operations, and software development intersect.",
+      text: "I help staff get the access and equipment they need, from setting up new accounts to troubleshooting connectivity issues.",
     },
   ],
 };

@@ -115,7 +115,7 @@ export default memo(function OperatorAvatar() {
             </div>
             <h1 className="mt-1 text-3xl font-black italic lg:mt-2 lg:text-4xl">{profile.name}</h1>
             <div className="mt-2 text-cyan-100/80">
-              Cybersecurity / Software
+              {profile.status}
             </div>
           </div>
         </motion.div>

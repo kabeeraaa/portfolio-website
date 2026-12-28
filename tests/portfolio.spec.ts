@@ -167,6 +167,11 @@ test("Main shows the detailed portfolio records", async ({ page }) => {
   const main = page.getByRole("main", { name: "Main portfolio" });
 
   await expect(main.getByText(profile.summary, { exact: true })).toBeVisible();
+  await expect(main.locator("#about").getByText("IT Systems Specialist", { exact: true })).toBeVisible();
+  const currentJob = main.locator("#experience article").first();
+  await expect(currentJob.getByRole("heading", { name: "IT Systems Specialist" })).toBeVisible();
+  await expect(currentJob.getByText("Community Builders Group", { exact: true })).toBeVisible();
+  await expect(currentJob.getByText("December 2026–Present", { exact: true })).toBeVisible();
   for (const bullet of experience.flatMap((entry) => entry.bullets)) {
     await expect(main.getByText(bullet, { exact: true })).toBeVisible();
   }
@@ -208,7 +213,7 @@ test("Main shows the detailed portfolio records", async ({ page }) => {
   await expect(main.locator('a[href^="mailto:"], a[href^="tel:"]')).toHaveCount(0);
 });
 
-test("Game exposes the shared profile, internship, credentials, and contact details", async ({ page }) => {
+test("Game shows the current position, internship, credentials, and contact details", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#/game");
   const menu = page.getByRole("navigation", { name: "Game sections" });
@@ -219,9 +224,13 @@ test("Game exposes the shared profile, internship, credentials, and contact deta
   await expect(panel.getByText(profile.status, { exact: true })).toBeVisible();
 
   await menu.getByRole("button", { name: "Experience" }).click();
+  await expect(panel.getByRole("heading", { level: 3 }).first()).toHaveText("Community Builders Group — IT Systems Specialist");
+  await expect(panel.getByText("December 2026–Present", { exact: true })).toBeVisible();
   await expect(panel.getByRole("heading", { name: /Shoptaki/ })).toBeVisible();
   await expect(panel.getByText(/hybrid TLS system combining ECDH and post-quantum Kyber-512/)).toBeVisible();
-  await panel.getByText("Additional responsibilities", { exact: true }).click();
+  for (const disclosure of await panel.getByText("Additional responsibilities", { exact: true }).all()) {
+    await disclosure.click();
+  }
   for (const bullet of experience.flatMap((entry) => entry.bullets)) {
     await expect(panel.getByText(bullet, { exact: true })).toBeVisible();
   }

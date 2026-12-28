@@ -14,8 +14,8 @@ const socialLinks = [
 const statCards = [
   ["Class", profile.discipline],
   ["Base", contact.location],
-  ["Role", profile.roleLabel],
-  ["Status", profile.status],
+  ["Focus", profile.roleLabel],
+  ["Current role", profile.status],
 ];
 
 const highlightIcons = { security: Shield, development: Code2, roles: Briefcase };
